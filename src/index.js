@@ -1,14 +1,23 @@
+// Think of Redux as: one box (store) that holds your data, rules (reducers) to change it, and 
+// buttons (dispatching actions) to trigger those rules.
+
+
+// bootstraps the app and gives it the store
+
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import './index.css';
 import App from './App';
 import reportWebVitals from './reportWebVitals';
 
+import { Provider } from 'react-redux';                  // 👉 <Provider> makes the store available to the whole app.
+import { store } from './store';
+
 const root = ReactDOM.createRoot(document.getElementById('root'));
-root.render(
-  <React.StrictMode>
+root.render(                            // Wrap <App /> in <Provider store={store}> so all children can use Redux.
+    <Provider store={store}>             
     <App />
-  </React.StrictMode>
+    </Provider>
 );
 
 // If you want to start measuring performance in your app, pass a function
